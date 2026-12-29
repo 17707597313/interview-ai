@@ -20,8 +20,8 @@ export default {
       mediaQuery: true,
       // 是否直接替换值，不生成备用的 px
       replace: true,
-      // 排除 node_modules 下的文件
-      exclude: [/node_modules/],
+      // 排除 node_modules（Vant 组件库使用 px）以及桌面端预览适配文件（需要保留真实 px）
+      exclude: [/node_modules/, /desktop\.css$/],
       landscape: false,
     },
   },

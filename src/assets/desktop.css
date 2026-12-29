@@ -1,0 +1,215 @@
+/*
+ * 桌面浏览器预览适配
+ * 项目是移动端 H5（375 设计稿 + vw 适配），在电脑宽屏下 1vw 会被放大很多倍，
+ * 导致自定义字体/间距变大、与 Vant 的 px 样式比例失调。
+ * 因此在宽屏（≥500px）下把页面收拢为居中的 375px 手机画布，并还原设计稿的 px 尺寸，
+ * 让电脑上直接打开也能看到和手机端一致的效果。手机端（<500px）不受任何影响。
+ */
+
+@media (min-width: 500px) {
+  html,
+  body {
+    background: #e9edf2;
+  }
+
+  #app {
+    width: 375px;
+    height: auto !important;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0 8px 40px rgba(31, 45, 61, 0.18);
+    overflow-x: hidden;
+  }
+
+  /* ---------- 固定定位元素：对齐到居中的 375px 画布 ---------- */
+  .van-tabbar--fixed,
+  .van-nav-bar--fixed,
+  .home-view .my-nav,
+  .collect-page .page-header,
+  .like-page .page-header {
+    left: 50% !important;
+    right: auto !important;
+    width: 375px !important;
+    transform: translateX(-50%);
+  }
+
+  /* ---------- 登录页 ---------- */
+  .login-page .brand {
+    padding: 48px 0 32px !important;
+  }
+  .login-page .brand .brand-logo {
+    padding: 0 6px !important;
+    font-size: 36px !important;
+    letter-spacing: 4px !important;
+  }
+  .login-page .brand .brand-desc {
+    margin: 8px 0 0 !important;
+    font-size: 13px !important;
+  }
+  .login-page .login-form .btn-wrap {
+    margin: 28px 16px 0 !important;
+  }
+  .login-page .login-form .to-register {
+    margin-top: 16px !important;
+    font-size: 13px !important;
+  }
+
+  /* ---------- 注册页 ---------- */
+  .register-page .brand {
+    padding: 44px 0 28px !important;
+  }
+  .register-page .brand .brand-logo {
+    padding: 0 6px !important;
+    font-size: 36px !important;
+    letter-spacing: 4px !important;
+  }
+  .register-page .brand .brand-desc {
+    margin: 8px 0 0 !important;
+    font-size: 13px !important;
+  }
+  .register-page .register-form .btn-wrap {
+    margin: 28px 16px 0 !important;
+  }
+  .register-page .register-form .to-login {
+    margin-top: 16px !important;
+    font-size: 13px !important;
+  }
+
+  /* ---------- 首页 ---------- */
+  .home-view {
+    margin-top: 44px !important;
+    margin-bottom: 50px !important;
+    background: #fff;
+  }
+  .home-view .my-nav {
+    height: 44px !important;
+  }
+  .home-view .my-nav > a {
+    font-size: 14px !important;
+    line-height: 44px !important;
+    margin-left: 20px !important;
+  }
+  .home-view .my-nav > a::after {
+    height: 2px !important;
+  }
+  .home-view .my-nav > a.active::after {
+    width: 14px !important;
+  }
+  .home-view .my-nav .logo .logo-text {
+    margin: 0 16px 0 0 !important;
+    font-size: 18px !important;
+    line-height: 44px !important;
+  }
+
+  /* ---------- 文章列表项 ---------- */
+  .article-item .head img {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  .article-item .head .con {
+    padding-left: 10px !important;
+  }
+  .article-item .head .con p.title {
+    width: 280px !important;
+    font-size: 15px !important;
+  }
+  .article-item .head .con p.other {
+    font-size: 10px !important;
+  }
+  .article-item .body {
+    margin-top: 10px !important;
+    font-size: 14px !important;
+  }
+  .article-item .foot {
+    margin-top: 10px !important;
+    font-size: 12px !important;
+  }
+
+  /* ---------- 面经详情页 ---------- */
+  .detail-page {
+    margin-top: 44px !important;
+    padding: 0 15px 120px !important;
+  }
+  .detail-page .header h1 {
+    margin: 16px 0 10px !important;
+    font-size: 24px !important;
+  }
+  .detail-page .header p {
+    margin: 8px 0 !important;
+    font-size: 12px !important;
+  }
+  .detail-page .header img {
+    width: 32px !important;
+    height: 32px !important;
+    margin-right: 8px !important;
+  }
+  .detail-page .body {
+    margin-top: 12px !important;
+    font-size: 15px !important;
+  }
+  .detail-page .body p {
+    margin: 8px 0 !important;
+  }
+  .detail-page .body h1,
+  .detail-page .body h2,
+  .detail-page .body h3 {
+    margin: 12px 0 8px !important;
+    font-size: 17px !important;
+  }
+  .detail-page .body blockquote {
+    margin: 12px 0 !important;
+    padding: 8px 12px !important;
+    font-size: 15px !important;
+    border-left: 3px solid #fa6d1d !important;
+    border-radius: 4px !important;
+  }
+  .detail-page .opt {
+    right: calc(50% - 187.5px) !important;
+    bottom: 100px !important;
+  }
+  .detail-page .opt > .van-icon {
+    width: 40px !important;
+    height: 40px !important;
+    margin-right: 20px !important;
+    font-size: 18px !important;
+    line-height: 40px !important;
+    box-shadow: 2px 2px 10px #ccc !important;
+  }
+
+  /* ---------- 我的收藏 / 我的喜欢 ---------- */
+  .collect-page,
+  .like-page {
+    margin-top: 44px !important;
+    padding-bottom: 50px !important;
+  }
+  .collect-page .page-header,
+  .like-page .page-header {
+    height: 44px !important;
+    font-size: 16px !important;
+    line-height: 44px !important;
+  }
+
+  /* ---------- 个人中心 ---------- */
+  .user-page {
+    padding: 0 10px 50px !important;
+  }
+  .user-page .mt20 {
+    margin-top: 20px !important;
+  }
+  .user-page .user {
+    padding: 30px 10px 20px !important;
+  }
+  .user-page .user img {
+    width: 80px !important;
+    height: 80px !important;
+  }
+  .user-page .user h3 {
+    padding-left: 20px !important;
+    font-size: 18px !important;
+  }
+  .user-page .van-grid,
+  .user-page .van-cell-group {
+    border-radius: 8px !important;
+  }
+}

@@ -8,6 +8,8 @@ import App from './App.vue'
 import router from './router'
 import pinia from './stores'
 import './assets/main.css'
+// 桌面浏览器宽屏预览适配（≥500px 时居中显示为 375px 手机画布）
+import './assets/desktop.css'
 
 const app = createApp(App)
 
