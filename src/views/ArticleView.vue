@@ -8,6 +8,7 @@ import {
   updateLikeAPI,
   type ArticleRowItem,
 } from '@/apis/article'
+import { resolveAvatar, onAvatarError } from '@/utils/avatar'
 
 // 获取页面路由
 const route = useRoute()
@@ -88,7 +89,7 @@ const toggleLike = async () => {
           {{ article.createdAt }} | {{ article.views }} 浏览量 | {{ article.likeCount }} 点赞数
         </p>
         <p>
-          <img :src="article.avatar" alt="" />
+          <img :src="resolveAvatar(article.avatar)" alt="" @error="onAvatarError" />
           <span>{{ article.creator }}</span>
         </p>
       </header>

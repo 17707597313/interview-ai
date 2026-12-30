@@ -5,13 +5,10 @@ import { showConfirmDialog, showLoadingToast, showSuccessToast, showToast } from
 import { logoutAPI } from '@/apis/user'
 import { removeStorageToken } from '@/utils/storage'
 import { useUserStore } from '@/stores/user'
+import { resolveAvatar, onAvatarError } from '@/utils/avatar'
 
 const router = useRouter()
 const userStore = useUserStore()
-
-// 默认头像
-const defaultAvatar =
-  'http://teachoss.itheima.net/heimaQuestionMiniapp/%E5%AE%98%E6%96%B9%E9%BB%98%E8%AE%A4%E5%A4%B4%E5%83%8F%402x.png'
 
 // 获取当前登录用户信息
 const getUserInfo = async () => {
@@ -55,7 +52,7 @@ const onLogout = () => {
 <template>
   <div class="user-page">
     <div class="user">
-      <img :src="userStore.userInfo?.avatar || defaultAvatar" alt="" />
+      <img :src="resolveAvatar(userStore.userInfo?.avatar)" alt="" @error="onAvatarError" />
       <h3>{{ userStore.userInfo?.name || userStore.userInfo?.username || '加载中...' }}</h3>
     </div>
 

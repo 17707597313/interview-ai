@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import type { ArticleRowItem } from '@/apis/article'
+import { resolveAvatar, onAvatarError } from '@/utils/avatar'
 
 const props = defineProps<{
   article: ArticleRowItem
@@ -18,7 +19,7 @@ const goDetail = () => {
   <van-cell class="article-item" clickable @click="goDetail">
     <template #title>
       <div class="head">
-        <img :src="article.avatar" alt="" />
+        <img :src="resolveAvatar(article.avatar)" alt="" @error="onAvatarError" />
         <div class="con">
           <p class="title van-ellipsis">{{ article.stem }}</p>
           <p class="other">{{ article.creator }} | {{ article.createdAt }}</p>
