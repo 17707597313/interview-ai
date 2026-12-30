@@ -2,6 +2,12 @@
 
 基于 **Vue 3 + TypeScript + Vite 7 + Vant 4** 的移动端面经刷题应用，对应 Web 前端开发第 4 章「Vue3 + TS 前端 AI 面经实战项目」实训周作业。
 
+## 在线预览
+
+- GitHub Pages：https://17707597313.github.io/interview-ai/
+- 仓库地址：https://github.com/17707597313/interview-ai
+- 测试账号：`qsq25137010230` / `123456`
+
 ## 技术栈
 
 - Vue 3.5 + TypeScript 5.8 + Vite 7
